@@ -37,10 +37,6 @@ function renderProf(){const g=$("#profgrid");g.textContent="";const ex=mine();
   const a=el("a","btn","Visit");a.href=safe(p.url);a.target="_blank";a.rel="noopener";c.append(a);
   if(p.extra){const x=el("button","x","×");x.title="Remove";x.setAttribute("aria-label","Remove "+p.name);x.onclick=()=>{const m=mine();m.splice(p.i,1);putMine(m);renderProf()};c.append(x)}
   g.append(c)})}
-$("#addform").onsubmit=e=>{e.preventDefault();let u;try{u=new URL($("#addurl").value.trim())}catch(x){return toast("Enter a full link starting with https://")}
- if(u.protocol!=="https:")return toast("Links must start with https://");
- const h=u.hostname.replace(/^www\./,"");const guess=KNOWN[Object.keys(KNOWN).find(k=>h===k||h.endsWith("."+k))]||h;
- const m=mine();m.push({name:$("#addlabel").value.trim()||guess,url:u.href,note:h});putMine(m);e.target.reset();renderProf()};
 /* experience + certificate modal */
 EXP.forEach(x=>{const li=el("li");li.append(el("h3","",x.t),el("div","d",x.d),el("p","",x.p));
  if(x.c){const b=el("button","cert");const i=el("img");i.src=x.th;i.alt="";b.append(i,document.createTextNode("View certificate"));b.onclick=()=>openCert(x);li.append(b)}
