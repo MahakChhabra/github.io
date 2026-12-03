@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mahak · SDE & Data Science Portfolio</title>
+<meta name="description" content="Pre-final-year B.Tech student at IIT Roorkee looking for SDE and Data Science internships.">
+<meta property="og:title" content="Mahak · SDE & Data Science">
+<meta property="og:description" content="Full-stack projects, machine learning, and 420+ DSA problems solved. Open to internships.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef2f6;--bg2:#e4eaf1;--card:#fbfcfd;--ink:#12203a;--mut:#53627c;--line:#c9d3e0;--acc:#1f4fd8;--accink:#fff;--grid:rgba(18,32,58,.06);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1526;--bg2:#131d33;--card:#17223a;--ink:#e7edf8;--mut:#9aa9c4;--line:#2a3857;--acc:#86a8ff;--accink:#0d1526;--grid:rgba(231,237,248,.05);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1526;--bg2:#131d33;--card:#17223a;--ink:#e7edf8;--mut:#9aa9c4;--line:#2a3857;--acc:#86a8ff;--accink:#0d1526;--grid:rgba(231,237,248,.05);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:24px;padding-right:24px}
+section{padding:72px 0 8px}
+h2{font-size:clamp(28px,4vw,38px);font-weight:700;margin-bottom:8px}
+.sub{color:var(--mut);margin:0 0 28px;max-width:60ch}
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:19;background:var(--bg)}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.brand{font:700 18px "Bricolage Grotesque",sans-serif;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+.links a{font-size:14px;text-decoration:none;color:var(--mut);white-space:nowrap}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 14px "Instrument Sans",sans-serif;padding:9px 16px;border-radius:8px;cursor:pointer;text-decoration:none}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.btn:hover{transform:translateY(-1px)}
+.icon{width:38px;height:38px;padding:0;justify-content:center;font-size:17px;flex:none}
+@media(max-width:720px){.links{display:none}}
+/* hero */
+.hero{padding-top:72px;padding-bottom:24px}
+.hero h1{font-size:clamp(46px,9vw,92px);font-weight:800;letter-spacing:-.03em;margin-bottom:28px}
+.hero .line{font:500 clamp(18px,2.6vw,24px)/1.4 "Bricolage Grotesque",sans-serif;margin:0 0 18px;min-height:2.8em;max-width:30ch}
+.hero p{color:var(--mut);max-width:58ch;margin:0 0 32px}
+.toggle{display:inline-flex;border:1px solid var(--ink);border-radius:10px;padding:3px;margin-bottom:32px;background:var(--card)}
+.toggle button{border:0;background:transparent;color:var(--ink);font:600 14px "Instrument Sans",sans-serif;padding:8px 16px;border-radius:7px;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
+.stats b{display:block;font:700 26px "Bricolage Grotesque",sans-serif}
+.stats span{font-size:13px;color:var(--mut)}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.tag{display:inline-block;font-size:12.5px;padding:2px 9px;border:1px solid var(--line);border-radius:99px;margin:0 6px 6px 0;color:var(--mut);background:var(--bg)}
+/* about */
+.facts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:20px}
+.facts div{border-left:3px solid var(--acc);padding:2px 0 2px 12px}
+.facts small{display:block;color:var(--mut);font-size:13px}
+/* skills */
+.skill{margin-bottom:18px}
+.skill h3{font-size:16px;margin-bottom:8px}
+.chip{display:inline-block;font-size:14px;padding:4px 11px;border-radius:7px;margin:0 6px 6px 0;background:var(--card);border:1px solid var(--line);transition:opacity .2s}
+body[data-track="sde"] .chip[data-t="ds"],body[data-track="ds"] .chip[data-t="sde"]{opacity:.3}
+body[data-track="sde"] .chip[data-t="sde"],body[data-track="ds"] .chip[data-t="ds"]{border-color:var(--acc)}
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:99px;font:500 14px "Instrument Sans",sans-serif;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.proj{display:flex;flex-direction:column}
+.proj h3{font-size:21px;margin:6px 0 8px}
+.proj .feat{font-size:13px;color:var(--acc);font-weight:600}
+.proj p{margin:0 0 12px;color:var(--mut);font-size:15px}
+.proj details{margin:4px 0 14px}
+.proj summary{cursor:pointer;font-weight:600;font-size:14px}
+.proj ul{margin:10px 0 0;padding-left:18px;font-size:14.5px;color:var(--mut)}
+.proj .row{margin-top:auto}
+.metrics{display:flex;gap:18px;margin:2px 0 12px;font-size:13px;color:var(--mut)}
+.metrics b{display:block;font:700 20px "Bricolage Grotesque",sans-serif;color:var(--ink)}
+/* profiles */
+.prof{display:flex;gap:14px;align-items:center}
+.badge{width:46px;height:46px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 15px "Bricolage Grotesque",sans-serif;flex:none}
+.prof .t{flex:1;min-width:0}
+.prof b{display:block}
+.prof small{color:var(--mut);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.addform{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.addform input{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.x{border:0;background:none;color:var(--mut);cursor:pointer;font-size:18px}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.tl li{position:relative;margin-bottom:22px;padding-left:6px}
+.tl li::before{content:"";position:absolute;left:-29px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--acc);border:3px solid var(--bg)}
+.tl h3{font-size:19px}
+.tl .d{font-size:13px;color:var(--mut)}
+.tl p{margin:4px 0 8px;color:var(--mut);font-size:15px}
+.cert{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:5px 14px 5px 5px;font:600 14px "Instrument Sans",sans-serif;color:var(--ink);cursor:pointer}
+.cert img{width:64px;height:auto;border-radius:5px;border:1px solid var(--line);display:block}
+/* resume */
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.tabs .btn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.paper{color:#12203a;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;max-width:760px}
+.paper img{display:block;width:100%;height:auto}
+/* modal */
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:16px;max-width:min(920px,94vw)}
+dialog::backdrop{background:rgba(5,10,20,.6)}
+dialog img{width:100%;height:auto;display:block;border-radius:6px}
+dialog .row{margin-top:12px;justify-content:space-between}
+footer{padding:56px 0 40px;color:var(--mut);font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-track="all">
+<header class="nav"><div class="wrap">
+<a class="brand" href="#top">Mahak</a>
+<nav class="links" aria-label="Sections"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#profiles">Coding profiles</a><a href="#experience">Experience</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav>
+<button class="btn icon" id="theme" aria-label="Toggle dark or light mode">◐</button>
+<a class="btn p" href="#resume">Resume</a>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+<h1>Mahak</h1>
+<div class="toggle" role="group" aria-label="Choose a track">
+<button data-track="all" aria-pressed="true">All</button><button data-track="sde" aria-pressed="false">Software</button><button data-track="ds" aria-pressed="false">Data Science</button></div>
+<div class="line" id="line"></div>
+<p>Pre-final-year B.Tech student at IIT Roorkee. I build full-stack web apps and machine learning pipelines, and I’m looking for internships.</p>
+<div class="row"><a class="btn p" href="#resume">View and download resume</a><a class="btn" href="#projects">See projects</a><a class="btn" href="#contact">Contact</a></div>
+<div class="stats"><div><b>3</b><span>projects built</span></div><div><b>260+</b><span>LeetCode problems</span></div><div><b>160+</b><span>GeeksforGeeks problems</span></div><div><b>2</b><span>certificates</span></div></div>
+</div>
+
+<section id="about"><div class="wrap">
+<h2>About</h2>
+<p class="sub">I like turning a problem into something that runs end to end: the data, the model or API behind it, and the interface people use. I enjoy data structures and algorithms, and I’ve worked with React, Next.js, Node.js, MongoDB and scikit-learn.</p>
+<div class="facts">
+<div>Looking for<small>SDE and Data Science / ML internships</small></div>
+<div>Availability<small>This winter or next summer. Remote at any time.</small></div>
+<div>On-site locations<small>Bangalore, Noida, Hyderabad</small></div>
+<div>College<small>IIT Roorkee, B.Tech Electrical Engineering, CGPA 7.811 / 10</small></div>
+</div></div></section>
+
+<section id="skills"><div class="wrap">
+<h2>Skills</h2>
+<p class="sub">Pick a track at the top and the skills that matter for that role stay highlighted.</p>
+<div id="skillbox"></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+<h2>Projects</h2>
+<p class="sub">Three projects across machine learning and full-stack web. Open “Details” on a card for what I built.</p>
+<div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+<div class="grid" id="projgrid"></div>
+</div></section>
+
+<section id="profiles"><div class="wrap">
+<h2>Coding profiles</h2>
+<p class="sub">Where my problem solving is public.</p>
+<div class="grid" id="profgrid"></div>
+<form class="addform" id="addform">
+<input id="addurl" type="url" placeholder="Paste a profile link, for example https://codeforces.com/profile/you" aria-label="Profile URL" required>
+<input id="addlabel" type="text" placeholder="Label (optional)" aria-label="Label" style="flex:0 1 160px">
+<button class="btn p" type="submit">Add link</button>
+</form>
+<p class="note">Added links are saved in this browser only. To make a link permanent for every visitor, add it to the <code>PROFILES</code> list in <code>content.js</code>.</p>
+</div></section>
+
+<section id="experience"><div class="wrap">
+<h2>Experience and achievements</h2>
+<p class="sub">Hackathons, entrance exams and learning.</p>
+<ul class="tl" id="tl"></ul>
+</div></section>
+
+<section id="education"><div class="wrap">
+<h2>Education</h2>
+<div class="grid" style="margin-top:20px">
+<div class="card"><h3>IIT Roorkee</h3><p style="margin:6px 0 0;color:var(--mut)">B.Tech in Electrical Engineering<br>2024 to present · CGPA 7.811 / 10</p></div>
+<div class="card"><h3>Times Public School</h3><p style="margin:6px 0 0;color:var(--mut)">Senior Secondary · Hanumangarh, Rajasthan<br>2023 to 2024</p></div>
+<div class="card"><h3>Guru Harkrishan Sr. Sec. Public School</h3><p style="margin:6px 0 0;color:var(--mut)">High School · Hanumangarh, Rajasthan<br>2021 to 2022</p></div>
+</div></div></section>
+
+<section id="resume"><div class="wrap">
+<h2>Resume</h2>
+<p class="sub">Two versions of the same profile. Choose the one that fits the role.</p>
+<div class="tabs">
+<button class="btn" data-res="sde" aria-pressed="true">SDE resume</button>
+<button class="btn" data-res="ds" aria-pressed="false">Data Science resume</button>
+<a class="btn p" id="dlres" style="margin-left:auto" download>Download PDF</a>
+</div>
+<div class="paper" id="paper"></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<h2>Contact</h2>
+<p class="sub">The quickest way to reach me is email.</p>
+<div class="row">
+<a class="btn p" href="mailto:mahakchhabrahmo@gmail.com">mahakchhabrahmo@gmail.com</a>
+<a class="btn" href="https://www.linkedin.com/in/mahak-chhabra-2a489031b/" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn" href="https://github.com/MahakChhabra" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" href="tel:+918005500284">+91 80055 00284</a>
+</div></div></section>
+</main>
+<footer><div class="wrap">© 2026 Mahak</div></footer>
+
+<dialog id="dlg"><img id="dlgimg" alt="Certificate"><div class="row"><a class="btn p" id="dlgsave" download>Download PDF</a><button class="btn" id="dlgclose">Close</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
